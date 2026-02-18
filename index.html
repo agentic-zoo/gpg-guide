@@ -1,0 +1,28 @@
+---
+layout: default
+title: Home
+---
+
+<div class="index-hero">
+  <h1>A practical guide to <em>GPG</em></h1>
+  <p>Seven posts covering everything from inspecting your first key to encrypting at scale and using GPG from code. Written for developers who learn by doing.</p>
+</div>
+
+<div class="ascii-block">  ┌─────────────────────────────────────────┐
+  │  pub  ed25519  2026-02-18  [SC]         │
+  │  uid  [ultimate]  you@example.com       │
+  │  sub  cv25519  2026-02-18  [E]          │
+  └─────────────────────────────────────────┘</div>
+
+<ol class="post-index">
+  {% assign sorted = site.posts | sort: "part" %}
+  {% for post in sorted %}
+  <li class="post-index-item">
+    <a href="{{ post.url | relative_url }}">
+      <span class="post-number">{{ post.part | prepend: '0' | slice: -2, 2 }} /07</span>
+      <div class="post-index-title">{{ post.title }}</div>
+      <div class="post-index-desc">{{ post.description }}</div>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

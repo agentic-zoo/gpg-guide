@@ -1,0 +1,31 @@
+title: "gpg.guide"
+description: "A practical guide series for learning GPG — from first key to programmatic usage."
+baseurl: "/gpg-guide"
+url: "https://agentic-zoo.github.io"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+highlighter: rouge
+
+permalink: /:slug/
+
+collections:
+  posts:
+    output: true
+    permalink: /:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .claude

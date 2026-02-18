@@ -1,0 +1,48 @@
+---
+layout: default
+---
+
+<article>
+  <div class="post-header">
+    <a href="{{ '/' | relative_url }}" class="post-back">← all posts</a>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.part %}<div class="post-meta">Part {{ page.part }} of {{ site.posts | size }}</div>{% endif %}
+  </div>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <div class="fingerprint-deco">
+    1FCE DF7D F5D5 3497 371F 6A53 1768 61FD 7C82 80BF
+  </div>
+
+  <nav class="post-nav">
+    {% assign sorted = site.posts | sort: "part" %}
+    {% for p in sorted %}
+      {% if p.part == page.part %}
+        {% assign prev_part = page.part | minus: 1 %}
+        {% assign next_part = page.part | plus: 1 %}
+        {% for pp in sorted %}
+          {% if pp.part == prev_part %}
+            <a href="{{ pp.url | relative_url }}">
+              <span class="label">← Previous</span>
+              {{ pp.title }}
+            </a>
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% for pp in sorted %}
+          {% if pp.part == next_part %}
+            <a href="{{ pp.url | relative_url }}" class="next">
+              <span class="label">Next →</span>
+              {{ pp.title }}
+            </a>
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+</article>
